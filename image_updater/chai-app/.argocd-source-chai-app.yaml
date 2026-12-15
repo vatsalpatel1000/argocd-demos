@@ -1,3 +1,0 @@
-kustomize:
-  images:
-  - vatsalpatel1000/chai-devops:v1.0.3
