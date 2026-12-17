@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+
+data:
+  policy.csv: |
+    # Developer permissions
+    p, role:developer, applications, get, myproject/*, allow
+    p, role:developer, applications, sync, myproject/*, allow
+
+    # Assign developer role to bob
+    g, bob, role:developer
+
+    # Assign admin role to vatsal
+    g, vatsal, role:developer
+
+  # Default permissions
+  policy.default: role:readonly
